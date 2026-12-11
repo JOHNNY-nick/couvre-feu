@@ -30,6 +30,20 @@ Astuce : pour tester sans attendre, crée une plage qui commence 2 minutes plus 
 | R9 | Mode strict | Plage stricte qui commence dans 20 min → tenter de la désactiver | Refus avec message |
 | R10 | Avertissement | Plage T+7 min, avertissement 5 min | Notification à T-5 avec action « Reporter » (absente si stricte) |
 
+### Résultats — émulateur Pixel 6, API 35 (google_apis x86_64), 11/12/2026
+
+| # | Résultat | Observations |
+|---|----------|--------------|
+| R1 | ✅ | Écran de blocage à 23:30 pile, app tuée et écran éteint ; service au premier plan actif |
+| R2 | ⏳ | Non exécuté |
+| R3 | ✅ (après correctif) | 1er essai en échec : Android 14+ bloquait le lancement d'activité depuis `BOOT_COMPLETED` (BAL). Correctif : la notification plein écran est republiée 1,2 s après `lockNow`. Ensuite l'écran de blocage est au premier plan après le démarrage et après le déverrouillage ; journal « Reprise après redémarrage » |
+| R4 | ✅ | Heure +3 h 10 : le compte à rebours continue normalement ; journal « Tentative de contournement · Heure système modifiée » |
+| R5 | ✅ | `EmergencyDialer` s'ouvre ; « Retour » ramène à l'écran de blocage |
+| R6 | ✅ | « Nouvel essai dans 30 s » au 3e échec ; le bon code après le délai lève le blocage (service arrêté) ; journal « Sortie d'urgence » |
+| R7 | ✅ | En uid shell : activité refusée (« not exported »), broadcast ignoré. En root, le broadcast arrive mais `END` ne peut pas raccourcir une plage en cours |
+| R8–R10 | ⏳ | Couverts par les tests unitaires, pas encore vérifiés sur appareil |
+| F1–F6 | ⏳ | À faire sur un appareil de test dédié |
+
 ## Mode Forcé (appareil de test sans compte Google)
 ```bash
 adb shell dpm set-device-owner dev.couvrefeu.debug/dev.couvrefeu.system.admin.AdminReceiver

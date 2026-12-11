@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.UserManager
 import android.util.Log
 import android.view.WindowManager
@@ -96,6 +98,7 @@ class BlockActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        container.notifier.cancelBlockScreen()
         lifecycleScope.launch {
             val block = container.settings.current().activeBlock
             if (block == null) {
@@ -136,9 +139,14 @@ class BlockActivity : ComponentActivity() {
 
         private const val TAG = "BlockActivity"
 
+        /** `lockNow()` est asynchrone : on laisse l'écran de verrouillage apparaître avant de republier. */
+        private const val FULL_SCREEN_DELAY_MS = 1_200L
+
         /**
-         * Avant le premier déverrouillage (direct boot), l'activité n'est pas résolvable : on laisse
-         * alors le service et l'écran de verrouillage tenir le blocage jusqu'à USER_PRESENT.
+         * Affiche l'écran de blocage. Le lancement direct ne réussit que si l'app y est autorisée
+         * (Device Owner, app au premier plan) ; sinon l'intent plein écran prend le relais.
+         * Avant le premier déverrouillage (direct boot), l'activité n'est pas résolvable : le service et
+         * l'écran de verrouillage tiennent le blocage jusqu'à USER_PRESENT.
          */
         fun launch(context: Context) {
             if (!context.getSystemService(UserManager::class.java).isUserUnlocked) return
@@ -147,6 +155,8 @@ class BlockActivity : ComponentActivity() {
             } catch (e: ActivityNotFoundException) {
                 Log.w(TAG, "écran de blocage indisponible", e)
             }
+            val notifier = (context.applicationContext as CouvreFeuApp).container.notifier
+            Handler(Looper.getMainLooper()).postDelayed(notifier::showBlockScreen, FULL_SCREEN_DELAY_MS)
         }
     }
 }

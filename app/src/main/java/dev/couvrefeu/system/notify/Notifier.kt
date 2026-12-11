@@ -59,6 +59,36 @@ class Notifier(private val context: Context) {
             .build()
     }
 
+    /**
+     * Affiche l'écran de blocage via un intent plein écran (seule voie autorisée depuis l'arrière-plan
+     * sur Android 10+). L'intent plein écran ne lance l'activité que pour une notification **nouvelle**
+     * publiée **écran verrouillé** : on retire puis republie une notification dédiée à chaque fois.
+     */
+    fun showBlockScreen() {
+        val block = PendingIntent.getActivity(
+            context,
+            1,
+            BlockActivity.intent(context),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_BLOCK)
+            .setSmallIcon(R.drawable.ic_stat_moon)
+            .setContentTitle(context.getString(R.string.notif_block_title))
+            .setContentText(context.getString(R.string.notif_block_text))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setContentIntent(block)
+            .setFullScreenIntent(block, true)
+            .setAutoCancel(true)
+            .setTimeoutAfter(BLOCK_SCREEN_TIMEOUT_MS)
+            .build()
+        nm.cancel(BLOCK_SCREEN_NOTIFICATION_ID)
+        nm.notify(BLOCK_SCREEN_NOTIFICATION_ID, notification)
+    }
+
+    fun cancelBlockScreen() = nm.cancel(BLOCK_SCREEN_NOTIFICATION_ID)
+
     /** F-30 : avertissement avant le début, avec « Reporter » si la plage n'est pas figée (F-31/F-32). */
     fun showWarning(scheduleId: Long, startWall: Long, allowSkip: Boolean) {
         if (!nm.areNotificationsEnabled()) return
@@ -95,6 +125,8 @@ class Notifier(private val context: Context) {
         const val CHANNEL_BLOCK = "block"
         const val CHANNEL_WARNING = "warning"
         const val BLOCK_NOTIFICATION_ID = 1
+        private const val BLOCK_SCREEN_NOTIFICATION_ID = 2
+        private const val BLOCK_SCREEN_TIMEOUT_MS = 30_000L
         private const val WARNING_ID_BASE = 1000
     }
 }
