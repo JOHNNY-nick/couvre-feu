@@ -319,7 +319,7 @@ Déclenchée à chaque push et pull request :
 2. `./gradlew ktlintCheck lint detekt testDebugUnitTest koverVerify assembleDebug` (Kover échoue sous 70 % de couverture de `domain/`).
 3. Upload des rapports SARIF (Lint, detekt) dans l'onglet **Security** de GitHub.
 4. mobsfscan (SAST orienté mobile) → SARIF.
-5. OSV-Scanner sur `app/gradle.lockfile` (versionné ; la CI échoue s'il n'est pas à jour) → échec si vulnérabilité connue.
+5. OSV-Scanner sur `app/gradle.lockfile` (versionné ; la CI échoue s'il n'est pas à jour). **Bloquant** sur les dépendances embarquées dans l'APK (`releaseRuntimeClasspath`, même périmètre que le SBOM) ; **informatif** sur l'outillage de build (Lint, Robolectric, AGP), qui n'est pas livré et que Dependabot maintient.
 6. gitleaks sur l'historique complet.
 7. Contrôle « pas de permission INTERNET » sur le manifest fusionné.
 

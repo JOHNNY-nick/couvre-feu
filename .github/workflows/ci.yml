@@ -122,7 +122,23 @@ jobs:
           ./gradlew :app:dependencies --write-locks --no-daemon -q > /dev/null
           git diff --exit-code app/gradle.lockfile || {
             echo "::error::app/gradle.lockfile n'est pas à jour : lance ./gradlew :app:dependencies --write-locks"; exit 1; }
-      - name: OSV-Scanner (SCA)
+      # Porte bloquante : uniquement ce qui est embarqué dans l'APK (même périmètre que le SBOM)
+      - name: Extraire les dépendances embarquées
+        run: |
+          mkdir -p build/osv-runtime
+          grep -E '^[^#].*=.*releaseRuntimeClasspath' app/gradle.lockfile \
+            | sed -E 's/=.*/=releaseRuntimeClasspath/' > build/osv-runtime/gradle.lockfile
+          echo "empty=" >> build/osv-runtime/gradle.lockfile
+          wc -l build/osv-runtime/gradle.lockfile
+      - name: OSV-Scanner — dépendances de l'APK (bloquant)
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=build/osv-runtime/gradle.lockfile
+      # Outillage de build (Lint, Robolectric, AGP…) : suivi par Dependabot, rapport non bloquant
+      - name: OSV-Scanner — outillage de build (informatif)
+        if: always()
+        continue-on-error: true
         uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
         with:
           scan-args: |-

@@ -7,9 +7,18 @@ updates:
     groups:
       androidx:
         patterns: ['androidx.*']
+      kotlin:
+        patterns: ['org.jetbrains.kotlin*', 'com.google.devtools.ksp*']
     labels: [dependencies]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # init / analyze / upload-sarif doivent rester à la même version
+      codeql:
+        patterns: ['github/codeql-action*']
+      actions:
+        patterns: ['*']
+        exclude-patterns: ['github/codeql-action*']
     labels: [dependencies, ci]
