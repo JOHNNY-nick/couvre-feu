@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône : cadenas dont l'anse est un croissant de lune, horloge ambre (maquette icone-canva-ia.png) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Anse en croissant -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,26 C43,26 36,34 36,44 L36,50 L42,50 L42,44 C42,37 47,32 54,32 C58,32 61,33.5 63.5,36 C60,36.5 57.5,39.5 57.5,43 L57.5,50 L72,50 L72,44 C72,34 65,26 54,26 Z" />
+    <!-- Corps du cadenas -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,50 L70,50 Q76,50 76,56 L76,76 Q76,82 70,82 L38,82 Q32,82 32,76 L32,56 Q32,50 38,50 Z" />
+    <!-- Horloge -->
+    <path
+        android:fillColor="#FF312E81"
+        android:pathData="M54,58 A8,8 0 1,1 53.99,58 Z" />
+    <path
+        android:strokeColor="#FFF59E0B"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,61 L54,66 L57.5,68" />
+</vector>

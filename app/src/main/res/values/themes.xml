@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CouvreFeu" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+
+    <style name="Theme.CouvreFeu.Block">
+        <item name="android:windowBackground">@color/bg_block</item>
+        <item name="android:statusBarColor">@color/bg_block</item>
+        <item name="android:navigationBarColor">@color/bg_block</item>
+    </style>
+</resources>

@@ -1,0 +1,7 @@
+# Fins de ligne cohérentes entre Windows et la CI Linux
+* text=auto eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+*.jar binary
+*.png binary
+*.ttf binary

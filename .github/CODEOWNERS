@@ -1,0 +1,5 @@
+# Revue obligatoire (protection de branche) sur les zones sensibles
+/.github/                         @JOHNNY-nick
+/app/src/main/AndroidManifest.xml @JOHNNY-nick
+/app/src/main/java/dev/couvrefeu/system/ @JOHNNY-nick
+/app/proguard-rules.pro           @JOHNNY-nick

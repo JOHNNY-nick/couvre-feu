@@ -1,0 +1,40 @@
+# Configuration detekt — complète la config par défaut (buildUponDefaultConfig = true)
+build:
+  maxIssues: 0
+complexity:
+  LongMethod:
+    threshold: 60
+    # Un écran Compose est une description déclarative : sa longueur n'est pas de la complexité
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    threshold: 15
+    ignoreAnnotated: ['Composable']
+potential-bugs:
+  active: true
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+  SwallowedException:
+    active: true
+naming:
+  FunctionNaming:
+    # Convention Compose : les fonctions @Composable sont en PascalCase
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    # Dimensions et proportions de mise en page
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/test/**']
+  ReturnCount:
+    max: 3
+    excludeGuardClauses: true
+  ForbiddenComment:
+    active: false
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
