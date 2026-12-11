@@ -38,7 +38,7 @@ class BlockActivity : ComponentActivity() {
             }
         )
         setContent {
-            CouvreFeuTheme {
+            CouvreFeuTheme(dark = true) {
                 BlockContent(container, onEmergencyCall = { SystemIntents.emergencyCall(this) })
             }
         }

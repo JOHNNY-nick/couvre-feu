@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dev.couvrefeu.AppContainer
 import dev.couvrefeu.BuildConfig
 import dev.couvrefeu.domain.WeeklyStats
+import dev.couvrefeu.domain.model.AppTheme
 import dev.couvrefeu.domain.model.EnforcementMode
 import dev.couvrefeu.system.PinCheck
 import dev.couvrefeu.ui.common.DeviceChecks
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 data class SettingsUiState(
     val mode: EnforcementMode = EnforcementMode.STANDARD,
     val warningMinutes: Int = 5,
+    val theme: AppTheme = AppTheme.LIGHT,
     val checks: DeviceChecks = DeviceChecks(),
     val stats: WeeklyStats = WeeklyStats(0, 0, 0),
     val version: String = BuildConfig.VERSION_NAME
@@ -29,7 +31,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
 
     val state: StateFlow<SettingsUiState> =
         combine(c.settings.settings, checks, c.journal.weeklyStats(c.clock.snapshot().wallMs)) { s, checks, stats ->
-            SettingsUiState(s.mode, s.warningMinutes, checks, stats)
+            SettingsUiState(s.mode, s.warningMinutes, s.theme, checks, stats)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState())
 
     fun refresh() {
@@ -41,6 +43,10 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         if (mode == EnforcementMode.FORCED && !c.device.isDeviceOwner()) return false
         viewModelScope.launch { c.settings.setMode(mode) }
         return true
+    }
+
+    fun setTheme(theme: AppTheme) {
+        viewModelScope.launch { c.settings.setTheme(theme) }
     }
 
     fun setWarningMinutes(minutes: Int) {

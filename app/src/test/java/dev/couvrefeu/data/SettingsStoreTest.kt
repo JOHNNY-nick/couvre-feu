@@ -6,6 +6,7 @@ import dev.couvrefeu.data.prefs.AppSettings
 import dev.couvrefeu.data.prefs.SettingsStore
 import dev.couvrefeu.domain.EmergencyPinVerifier
 import dev.couvrefeu.domain.model.ActiveBlock
+import dev.couvrefeu.domain.model.AppTheme
 import dev.couvrefeu.domain.model.ClockSnapshot
 import dev.couvrefeu.domain.model.Deadline
 import dev.couvrefeu.domain.model.EnforcementMode
@@ -61,6 +62,14 @@ class SettingsStoreTest {
         assertEquals(block, s.activeBlock)
         store.setActiveBlock(null)
         assertNull(store.current().activeBlock)
+    }
+
+    @Test
+    fun `theme clair par defaut puis persiste`() = testScope.runTest {
+        val store = store()
+        assertEquals(AppTheme.LIGHT, store.current().theme)
+        store.setTheme(AppTheme.DARK)
+        assertEquals(AppTheme.DARK, store.current().theme)
     }
 
     @Test

@@ -11,17 +11,18 @@ import dev.couvrefeu.ui.theme.Tokens
 /** Lune ambre vectorielle (remplace la photo de la maquette, cf. docs/04-design.md). */
 @Composable
 fun MoonIcon(modifier: Modifier = Modifier) {
+    val accent = Tokens.Accent
     Canvas(modifier) {
         val r = size.minDimension / 2
         val c = Offset(size.width / 2, size.height / 2)
         drawCircle(
-            brush = Brush.radialGradient(listOf(Tokens.Accent.copy(alpha = 0.25f), Color.Transparent), c, r),
+            brush = Brush.radialGradient(listOf(accent.copy(alpha = 0.25f), Color.Transparent), c, r),
             radius = r,
             center = c
         )
         val moonR = r * 0.62f
         drawCircle(
-            brush = Brush.radialGradient(listOf(Color(0xFFFBBF24), Tokens.Accent, Color(0xFFB45309)), c, moonR),
+            brush = Brush.radialGradient(listOf(Color(0xFFFBBF24), accent, Color(0xFFB45309)), c, moonR),
             radius = moonR,
             center = c
         )

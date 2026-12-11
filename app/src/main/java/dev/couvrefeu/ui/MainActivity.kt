@@ -1,13 +1,17 @@
 package dev.couvrefeu.ui
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import dev.couvrefeu.AppContainer
 import dev.couvrefeu.CouvreFeuApp
+import dev.couvrefeu.domain.model.AppTheme
 import dev.couvrefeu.ui.block.BlockActivity
 import dev.couvrefeu.ui.common.containerFactory
 import dev.couvrefeu.ui.edit.EditScreen
@@ -35,6 +40,7 @@ import dev.couvrefeu.ui.settings.SettingsScreen
 import dev.couvrefeu.ui.settings.SettingsViewModel
 import dev.couvrefeu.ui.theme.CouvreFeuTheme
 import dev.couvrefeu.ui.theme.Tokens
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -43,7 +49,25 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { CouvreFeuTheme { AppNavigation(container) } }
+        val themes = container.settings.settings.map { it.theme }
+        setContent {
+            val theme by themes.collectAsState(initial = AppTheme.LIGHT)
+            val dark = when (theme) {
+                AppTheme.LIGHT -> false
+                AppTheme.DARK -> true
+                AppTheme.SYSTEM -> isSystemInDarkTheme()
+            }
+            // Icônes de la barre d'état lisibles sur le fond du thème choisi
+            LaunchedEffect(dark) {
+                val style = if (dark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+            CouvreFeuTheme(dark = dark) { AppNavigation(container) }
+        }
     }
 
     override fun onResume() {

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.couvrefeu.R
+import dev.couvrefeu.domain.model.AppTheme
 import dev.couvrefeu.domain.model.EnforcementMode
 import dev.couvrefeu.system.PinCheck
 import dev.couvrefeu.ui.common.CfCard
@@ -57,6 +58,11 @@ import dev.couvrefeu.ui.theme.Tokens
 import kotlinx.coroutines.launch
 
 private val WARNING_CHOICES = listOf(0, 5, 10, 15)
+private val THEME_CHOICES = listOf(
+    AppTheme.LIGHT to R.string.theme_light,
+    AppTheme.DARK to R.string.theme_dark,
+    AppTheme.SYSTEM to R.string.theme_system
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -119,6 +125,22 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onChangePin: () ->
                     SystemIntents.overlay(context)
                 }
                 CheckRow(stringResource(R.string.check_network), c.noNetwork, onFix = null)
+            }
+
+            SectionLabel(stringResource(R.string.settings_theme))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                THEME_CHOICES.forEach { (theme, label) ->
+                    FilterChip(
+                        selected = state.theme == theme,
+                        onClick = { vm.setTheme(theme) },
+                        label = { Text(stringResource(label)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Tokens.Accent,
+                            selectedLabelColor = Tokens.OnAccent,
+                            labelColor = Tokens.TextMuted
+                        )
+                    )
+                }
             }
 
             SectionLabel(stringResource(R.string.settings_warning))

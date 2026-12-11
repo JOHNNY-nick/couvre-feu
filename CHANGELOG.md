@@ -4,6 +4,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) — versionnag
 
 ## [Non publié]
 ### Ajouté
+- Thème clair (par défaut) et choix Clair / Sombre / Système dans les réglages. L'écran de blocage
+  reste sombre.
 - Version de test (debug) : durées courtes de 1, 2 et 5 min. La version officielle garde 15 min minimum.
 
 ### Corrigé

@@ -3,7 +3,9 @@ package dev.couvrefeu.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
@@ -29,25 +31,28 @@ val SpaceGrotesk = FontFamily(
     )
 )
 
-private val ColorScheme = darkColorScheme(
-    primary = Tokens.Accent,
-    onPrimary = Tokens.OnAccent,
-    background = Tokens.Bg,
-    onBackground = Tokens.Text,
-    surface = Tokens.Surface,
-    onSurface = Tokens.Text,
-    surfaceVariant = Tokens.Surface2,
-    onSurfaceVariant = Tokens.TextMuted,
-    surfaceContainer = Tokens.Surface,
-    surfaceContainerHigh = Tokens.Surface,
-    surfaceContainerHighest = Tokens.Surface2,
-    outline = Tokens.Border,
-    outlineVariant = Tokens.Border,
-    error = Tokens.Danger,
+private fun colorScheme(p: Palette) = (if (p.isDark) darkColorScheme() else lightColorScheme()).copy(
+    primary = p.accent,
+    onPrimary = p.onAccent,
+    background = p.bg,
+    onBackground = p.text,
+    surface = p.surface,
+    onSurface = p.text,
+    surfaceVariant = p.surface2,
+    onSurfaceVariant = p.textMuted,
+    surfaceContainer = p.surface,
+    surfaceContainerHigh = p.surface,
+    surfaceContainerHighest = p.surface2,
+    outline = p.border,
+    outlineVariant = p.border,
+    error = p.danger,
     onError = Color.White,
-    secondary = Tokens.Accent,
-    onSecondary = Tokens.OnAccent
+    secondary = p.accent,
+    onSecondary = p.onAccent
 )
+
+private val DarkScheme = colorScheme(DarkPalette)
+private val LightScheme = colorScheme(LightPalette)
 
 private val Body = FontFamily.Default
 
@@ -72,7 +77,15 @@ private val AppTypography = Typography(
     )
 )
 
+/** [dark] : thème sombre ; l'écran de blocage l'impose toujours (il s'affiche la nuit). */
 @Composable
-fun CouvreFeuTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = ColorScheme, typography = AppTypography, content = content)
+fun CouvreFeuTheme(dark: Boolean = false, content: @Composable () -> Unit) {
+    val palette = if (dark) DarkPalette else LightPalette
+    CompositionLocalProvider(LocalPalette provides palette) {
+        MaterialTheme(
+            colorScheme = if (dark) DarkScheme else LightScheme,
+            typography = AppTypography,
+            content = content
+        )
+    }
 }

@@ -105,6 +105,10 @@
     <string name="check_network">Accès réseau : aucun</string>
     <string name="check_ok">Oui</string>
     <string name="check_missing">Non</string>
+    <string name="settings_theme">Apparence</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
     <string name="settings_warning">Avertissement avant blocage</string>
     <string name="settings_warning_none">Aucun</string>
     <string name="settings_minutes">%1$d min</string>

@@ -84,3 +84,22 @@ Les défauts de la maquette listés plus haut sont corrigés dans le code : text
 autorisées », « 8 h » et « jusqu'à 12 h » séparés, écran de blocage vertical avec une lune vectorielle
 (`MoonIcon`), et formulation « le code lève le blocage ». Le texte courant utilise la police système :
 Inter n'est pas embarquée (poids, voir cahier technique §11).
+
+## Thème clair (v0.1.x)
+
+Retour utilisateur : l'application était jugée trop sombre. Elle s'ouvre désormais en **thème clair**,
+avec un choix Clair / Sombre / Système dans les réglages (`AppTheme`, stocké dans `SettingsStore`).
+
+| Jeton | Sombre | Clair |
+|-------|--------|-------|
+| Bg | `#0F0D2E` | `#F6F5FF` |
+| Surface | `#1E1B4B` | `#FFFFFF` |
+| Surface2 | `#17153D` | `#EEEDFB` |
+| Border | `#312E81` | `#D9D7F2` |
+| Text | `#EEF0FF` | `#1E1B4B` |
+| TextMuted | `#A5ABE0` | `#55598A` |
+| Accent | `#F59E0B` | `#B45309` (ambre assombri : contraste AA sur blanc) |
+| OnAccent | `#1A1206` | `#FFFFFF` |
+| Success | `#34D399` | `#047857` |
+
+L'écran de blocage garde toujours la palette sombre : il s'affiche la nuit, un fond blanc éblouirait.

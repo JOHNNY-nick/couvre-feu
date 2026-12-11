@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import dev.couvrefeu.domain.PinHash
 import dev.couvrefeu.domain.model.ActiveBlock
+import dev.couvrefeu.domain.model.AppTheme
 import dev.couvrefeu.domain.model.Deadline
 import dev.couvrefeu.domain.model.EnforcementMode
 import java.util.Base64
@@ -25,7 +26,8 @@ data class AppSettings(
     val pin: PinHash? = null,
     val failedAttempts: Int = 0,
     val lockout: Deadline? = null,
-    val activeBlock: ActiveBlock? = null
+    val activeBlock: ActiveBlock? = null,
+    val theme: AppTheme = AppTheme.LIGHT
 ) {
     companion object {
         const val DEFAULT_WARNING_MINUTES = 5
@@ -43,6 +45,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
     suspend fun current(): AppSettings = settings.first()
 
     suspend fun setMode(mode: EnforcementMode) = dataStore.edit { it[K.MODE] = mode.name }
+
+    suspend fun setTheme(theme: AppTheme) = dataStore.edit { it[K.THEME] = theme.name }
 
     suspend fun setWarningMinutes(minutes: Int) = dataStore.edit { it[K.WARNING] = minutes }
 
@@ -93,13 +97,15 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             pin = pin,
             failedAttempts = p[K.FAILED] ?: 0,
             lockout = readDeadline(p, K.LOCK_PREFIX),
-            activeBlock = block
+            activeBlock = block,
+            theme = AppTheme.entries.firstOrNull { it.name == p[K.THEME] } ?: AppTheme.LIGHT
         )
     }
 
     private object K {
         val MODE = stringPreferencesKey("enforcementMode")
         val WARNING = intPreferencesKey("warningMinutes")
+        val THEME = stringPreferencesKey("theme")
         val PIN_HASH = stringPreferencesKey("pinHash")
         val PIN_SALT = stringPreferencesKey("pinSalt")
         val PIN_ITERATIONS = intPreferencesKey("pinIterations")

@@ -82,7 +82,7 @@ class BlockOverlay(context: Context) {
             setViewTreeLifecycleOwner(lifecycleOwner)
             setViewTreeSavedStateRegistryOwner(lifecycleOwner)
             setViewTreeViewModelStoreOwner(lifecycleOwner)
-            setContent { CouvreFeuTheme { BlockContent(container, onEmergencyCall = ::emergencyCall) } }
+            setContent { CouvreFeuTheme(dark = true) { BlockContent(container, onEmergencyCall = ::emergencyCall) } }
         }
         try {
             windows.addView(compose, layoutParams())
