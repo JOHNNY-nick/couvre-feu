@@ -2,6 +2,13 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) — versionnage sémantique.
 
+## [Non publié]
+### Corrigé
+- Mode Standard : l'écran de blocage pouvait être quitté avec Accueil ou Récents. Il s'affiche
+  désormais dans une fenêtre superposée (droit « Affichage par-dessus les autres applis ») et revient
+  devant Réglages en moins d'une seconde.
+- Après un redémarrage, l'écran de blocage est réaffiché via l'intent plein écran (Android 14+).
+
 ## [0.1.0] — 2026-12-11
 ### Ajouté
 - Programmation des plages : heure, durée (15 min – 12 h), jours, plage unique, mode strict, report.

@@ -33,6 +33,7 @@
     <string name="banner_exact_alarms">Alarmes exactes non autorisées</string>
     <string name="banner_notifications">Notifications désactivées</string>
     <string name="banner_admin">Administrateur de l\'appareil non activé</string>
+    <string name="banner_overlay">Affichage par-dessus les autres applis non autorisé : l\'écran de blocage pourra être quitté</string>
     <string name="banner_fullscreen">Affichage plein écran non autorisé</string>
     <string name="admin_explanation">Couvre-Feu n\'utilise que le droit de verrouiller l\'écran, pendant les plages que tu as choisies.</string>
 
@@ -99,6 +100,7 @@
     <string name="check_device_owner">Device Owner actif</string>
     <string name="check_notifications">Notifications autorisées</string>
     <string name="check_fullscreen">Affichage plein écran autorisé</string>
+    <string name="check_overlay">Affichage par-dessus les autres applis</string>
     <string name="check_network">Accès réseau : aucun</string>
     <string name="check_ok">Oui</string>
     <string name="check_missing">Non</string>

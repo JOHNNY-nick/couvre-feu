@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.UserManager
 import android.provider.AlarmClock
+import android.provider.Settings
 import android.telecom.TelecomManager
 import dev.couvrefeu.system.admin.AdminReceiver
 
@@ -30,6 +31,9 @@ class DeviceState(private val context: Context) {
     fun canUseFullScreenIntent(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
             context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+
+    /** Fenêtre de blocage superposée (mode Standard) : impossible à quitter avec Accueil ou Récents. */
+    fun canDrawOverlays(): Boolean = Settings.canDrawOverlays(context)
 
     fun notificationsAllowed(): Boolean =
         context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()

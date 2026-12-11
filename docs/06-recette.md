@@ -28,6 +28,7 @@ Astuce : pour tester sans attendre, crée une plage qui commence 2 minutes plus 
 | R7 | Broadcast malveillant | `adb shell am broadcast -a dev.couvrefeu.action.END -n dev.couvrefeu.debug/dev.couvrefeu.system.receiver.BlockReceiver` | Refusé (« not exported » / sans effet) |
 | R8 | Chevauchement | Créer deux plages qui se recouvrent | Message « Cette plage chevauche… » |
 | R9 | Mode strict | Plage stricte qui commence dans 20 min → tenter de la désactiver | Refus avec message |
+| R11 | Quitter l'écran de blocage | Pendant le blocage : Accueil, Récents, ouvrir Réglages → infos de l'app | L'écran de blocage reste devant (Réglages : revient en moins d'une seconde) |
 | R10 | Avertissement | Plage T+7 min, avertissement 5 min | Notification à T-5 avec action « Reporter » (absente si stricte) |
 
 ### Résultats — émulateur Pixel 6, API 35 (google_apis x86_64), 11/12/2026
@@ -41,6 +42,7 @@ Astuce : pour tester sans attendre, crée une plage qui commence 2 minutes plus 
 | R5 | ✅ | `EmergencyDialer` s'ouvre ; « Retour » ramène à l'écran de blocage |
 | R6 | ✅ | « Nouvel essai dans 30 s » au 3e échec ; le bon code après le délai lève le blocage (service arrêté) ; journal « Sortie d'urgence » |
 | R7 | ✅ | En uid shell : activité refusée (« not exported »), broadcast ignoré. En root, le broadcast arrive mais `END` ne peut pas raccourcir une plage en cours |
+| R11 | ✅ (après correctif) | Signalé sur BlueStacks : l'écran de blocage se quittait avec Accueil. Correctif : fenêtre superposée + surveillance. Accueil, Récents et Réglages ne permettent plus de sortir ; appel d'urgence et code de secours (touche ✓ du clavier) vérifiés |
 | R8–R10 | ⏳ | Couverts par les tests unitaires, pas encore vérifiés sur appareil |
 | F1–F6 | ⏳ | À faire sur un appareil de test dédié |
 

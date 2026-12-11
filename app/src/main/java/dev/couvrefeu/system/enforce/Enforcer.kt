@@ -17,7 +17,7 @@ interface Enforcer {
 }
 
 class EnforcerFactory(context: Context, private val device: DeviceState) {
-    private val standard = StandardEnforcer(context, device)
+    private val standard = StandardEnforcer(context, device, BlockOverlay(context))
     private val lockTask = LockTaskEnforcer(context, device, DevicePolicies(device))
     private val root = RootEnforcer(fallback = standard)
 

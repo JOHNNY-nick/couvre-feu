@@ -28,6 +28,10 @@ object SystemIntents {
         }
     }
 
+    fun overlay(context: Context) {
+        open(context, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, packageUri(context)))
+    }
+
     fun notificationSettings(context: Context) {
         open(
             context,

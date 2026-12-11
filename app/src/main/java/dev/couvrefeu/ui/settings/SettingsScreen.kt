@@ -115,6 +115,9 @@ fun SettingsScreen(vm: SettingsViewModel, onBack: () -> Unit, onChangePin: () ->
                 CheckRow(stringResource(R.string.check_fullscreen), c.fullScreen) {
                     SystemIntents.fullScreenIntent(context)
                 }
+                CheckRow(stringResource(R.string.check_overlay), c.overlay) {
+                    SystemIntents.overlay(context)
+                }
                 CheckRow(stringResource(R.string.check_network), c.noNetwork, onFix = null)
             }
 

@@ -17,6 +17,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- Affiche l'écran de blocage par-dessus l'écran de verrouillage (intent plein écran) -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Écran de blocage superposé, impossible à fermer avec Accueil / Récents (mode Standard) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- Garde-fou : même si une dépendance déclare INTERNET, on la retire -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />

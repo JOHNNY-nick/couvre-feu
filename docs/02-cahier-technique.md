@@ -190,6 +190,9 @@ class AlarmScheduler(private val context: Context) {
 - Pendant la plage, un receiver dynamique enregistré par un **service de premier plan** (`foregroundServiceType="specialUse"`, avec notification permanente) écoute `ACTION_USER_PRESENT` / `ACTION_SCREEN_ON`.
 - **`lockNow()` éteint l'écran** : on ne l'appelle qu'au début et sur `USER_PRESENT` (l'utilisateur vient de passer son écran de verrouillage). Sur `SCREEN_ON`, on affiche seulement l'écran de blocage par-dessus le verrouillage : sinon l'appel d'urgence serait invisible.
 - Android 10+ interdit de lancer une activité depuis l'arrière-plan : la notification du service porte un **intent plein écran** (`USE_FULL_SCREEN_INTENT`) qui affiche `BlockActivity` quand l'écran est verrouillé. Sur Android 14+, l'accueil propose d'autoriser l'affichage plein écran s'il est refusé.
+- **Fenêtre superposée** (`SYSTEM_ALERT_WINDOW`, accordé par l'utilisateur, bannière sur l'accueil sinon) : le service affiche l'écran de blocage dans une fenêtre `TYPE_APPLICATION_OVERLAY` (`BlockOverlay`). Une activité se quitte avec Accueil ou Récents ; cette fenêtre, non : toute appli ouverte passe dessous. La saisie du code est intégrée à l'écran, car une boîte de dialogue exige une activité.
+- Réglages et l'installateur masquent les fenêtres superposées (anti-tapjacking). Une surveillance (toutes les 0,8 s, écran allumé) ramène alors `BlockActivity` au premier plan ; le droit de superposition autorise ce lancement depuis l'arrière-plan. « Forcer l'arrêt » reste donc hors d'atteinte.
+- L'appel d'urgence retire la fenêtre 45 s, puis tant qu'un appel est en cours (`AudioManager.mode`). Risque résiduel accepté : environ 45 s d'usage libre par appui sur le bouton.
 - Limite assumée : l'utilisateur peut désactiver l'administrateur dans les réglages. On le détecte (`onDisableRequested` / `onDisabled`), on affiche un avertissement et on journalise.
 
 ### 6.2 Mode Forcé — Device Owner + Lock Task (recommandé, sans root)

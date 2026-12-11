@@ -24,6 +24,7 @@ data class DeviceChecks(
     val admin: Boolean = false,
     val deviceOwner: Boolean = false,
     val fullScreen: Boolean = true,
+    val overlay: Boolean = true,
     val noNetwork: Boolean = true
 )
 
@@ -33,5 +34,6 @@ fun DeviceState.checks() = DeviceChecks(
     admin = isAdminActive(),
     deviceOwner = isDeviceOwner(),
     fullScreen = canUseFullScreenIntent(),
+    overlay = canDrawOverlays(),
     noNetwork = !hasNetworkPermission()
 )

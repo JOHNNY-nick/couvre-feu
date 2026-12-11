@@ -14,23 +14,11 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.lifecycleScope
 import dev.couvrefeu.CouvreFeuApp
 import dev.couvrefeu.domain.model.EnforcementMode
-import dev.couvrefeu.system.PinCheck
 import dev.couvrefeu.ui.common.SystemIntents
-import dev.couvrefeu.ui.common.errorText
 import dev.couvrefeu.ui.theme.CouvreFeuTheme
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -51,41 +39,7 @@ class BlockActivity : ComponentActivity() {
         )
         setContent {
             CouvreFeuTheme {
-                val block by container.coordinator.activeBlock.collectAsState(initial = null)
-                var remaining by remember { mutableLongStateOf(0L) }
-                var pinError by remember { mutableStateOf<String?>(null) }
-                var verifying by remember { mutableStateOf(false) }
-                val scope = rememberCoroutineScope()
-                val context = LocalContext.current
-
-                LaunchedEffect(block) {
-                    val current = block
-                    while (current != null) {
-                        remaining = container.coordinator.remainingMs(current)
-                        if (remaining <= 0) {
-                            container.coordinator.checkExpiry()
-                            break
-                        }
-                        delay(TICK_MS)
-                    }
-                }
-
-                BlockScreen(
-                    remainingMs = remaining,
-                    pinError = pinError,
-                    verifying = verifying,
-                    onEmergencyCall = { SystemIntents.emergencyCall(context) },
-                    onSubmitCode = { code ->
-                        verifying = true
-                        scope.launch {
-                            val result = container.coordinator.emergencyRelease(code.toCharArray())
-                            pinError = result.errorText(context)
-                            verifying = false
-                            if (result == PinCheck.Accepted) pinError = null
-                        }
-                    },
-                    onDismissError = { pinError = null }
-                )
+                BlockContent(container, onEmergencyCall = { SystemIntents.emergencyCall(this) })
             }
         }
         // Blocage terminé (fin de durée ou code de secours) : on libère l'écran
@@ -98,6 +52,7 @@ class BlockActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        isInFront = true
         container.notifier.cancelBlockScreen()
         lifecycleScope.launch {
             val block = container.settings.current().activeBlock
@@ -107,6 +62,11 @@ class BlockActivity : ComponentActivity() {
                 startLockTask()
             }
         }
+    }
+
+    override fun onPause() {
+        isInFront = false
+        super.onPause()
     }
 
     private fun release() {
@@ -130,7 +90,19 @@ class BlockActivity : ComponentActivity() {
     }
 
     companion object {
-        private const val TICK_MS = 1_000L
+        /** Lu par la surveillance de [dev.couvrefeu.system.enforce.BlockOverlay]. */
+        @Volatile
+        var isInFront = false
+            private set
+
+        /** Ramène l'écran de blocage devant l'appli courante (autorisé grâce au droit de superposition). */
+        fun bringToFront(context: Context) {
+            try {
+                context.startActivity(intent(context))
+            } catch (e: ActivityNotFoundException) {
+                Log.w(TAG, "écran de blocage indisponible", e)
+            }
+        }
 
         fun intent(context: Context): Intent = Intent(context, BlockActivity::class.java)
             .addFlags(

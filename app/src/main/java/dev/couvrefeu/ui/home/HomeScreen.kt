@@ -127,6 +127,11 @@ fun HomeScreen(
             item { NextBlockCard(state.next, state.now) }
             item {
                 val checks = state.checks
+                if (!checks.overlay && state.mode != EnforcementMode.FORCED) {
+                    WarningBanner(stringResource(R.string.banner_overlay), stringResource(R.string.action_allow)) {
+                        SystemIntents.overlay(context)
+                    }
+                }
                 if (!checks.exactAlarms) {
                     WarningBanner(stringResource(R.string.banner_exact_alarms), stringResource(R.string.action_allow)) {
                         SystemIntents.exactAlarms(context)
