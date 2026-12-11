@@ -20,7 +20,10 @@ sealed interface SaveResult {
     data object Locked : SaveResult
 }
 
-class ScheduleRepository(private val dao: ScheduleDao) {
+class ScheduleRepository(
+    private val dao: ScheduleDao,
+    private val minDurationMinutes: Int = Schedule.MIN_DURATION_MINUTES
+) {
     val schedules: Flow<List<Schedule>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
 
     suspend fun all(): List<Schedule> = dao.getAll().map { it.toDomain() }
@@ -28,7 +31,7 @@ class ScheduleRepository(private val dao: ScheduleDao) {
     suspend fun get(id: Long): Schedule? = dao.get(id)?.toDomain()
 
     suspend fun save(schedule: Schedule, now: ZonedDateTime): SaveResult {
-        val errors = ScheduleCalculator.validate(schedule)
+        val errors = ScheduleCalculator.validate(schedule, minDurationMinutes)
         val existing = if (schedule.id != 0L) get(schedule.id) else null
         val overlap = if (schedule.enabled) ScheduleCalculator.findOverlap(schedule, all()) else null
         return when {

@@ -3,6 +3,9 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) — versionnage sémantique.
 
 ## [Non publié]
+### Ajouté
+- Version de test (debug) : durées courtes de 1, 2 et 5 min. La version officielle garde 15 min minimum.
+
 ### Corrigé
 - Mode Standard : l'écran de blocage pouvait être quitté avec Accueil ou Récents. Il s'affiche
   désormais dans une fenêtre superposée (droit « Affichage par-dessus les autres applis ») et revient

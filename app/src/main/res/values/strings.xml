@@ -40,6 +40,7 @@
     <!-- Messages d'enregistrement -->
     <string name="msg_overlap">Cette plage chevauche « %1$s ».</string>
     <string name="msg_locked">Plage stricte : modification impossible pendant la plage et dans les 30 minutes qui précèdent.</string>
+    <string name="edit_test_durations">Test :</string>
     <string name="msg_invalid">Durée entre 15 minutes et 12 heures.</string>
     <string name="msg_skipped">Prochaine occurrence reportée.</string>
 

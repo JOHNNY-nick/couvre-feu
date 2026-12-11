@@ -1,5 +1,6 @@
 package dev.couvrefeu.ui.edit
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.couvrefeu.BuildConfig
 import dev.couvrefeu.R
 import dev.couvrefeu.data.repository.SaveResult
 import dev.couvrefeu.domain.model.Schedule
@@ -59,6 +62,9 @@ import dev.couvrefeu.ui.theme.Tokens
 import kotlin.math.roundToInt
 
 private const val DURATION_STEP = 15
+
+/** Durées courtes proposées uniquement dans la version de test (debug). */
+private val TEST_DURATIONS = listOf(1, 2, 5)
 private const val MINUTES_PER_HOUR = 60
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -262,6 +268,18 @@ private fun DurationCard(s: Schedule, onChange: (Int) -> Unit) {
                 inactiveTickColor = Tokens.Border
             )
         )
+        if (BuildConfig.DEBUG) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.edit_test_durations), style = MaterialTheme.typography.bodySmall)
+                TEST_DURATIONS.forEach { minutes ->
+                    FilterChip(
+                        selected = s.durationMinutes == minutes,
+                        onClick = { onChange(minutes) },
+                        label = { Text(formatDuration(minutes)) }
+                    )
+                }
+            }
+        }
         Text(
             stringResource(R.string.edit_ends_at, formatMinuteOfDay(s.endMinuteOfDay)),
             style = MaterialTheme.typography.bodySmall,

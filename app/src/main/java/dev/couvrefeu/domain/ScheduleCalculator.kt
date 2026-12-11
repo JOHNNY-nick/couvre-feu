@@ -23,9 +23,12 @@ object ScheduleCalculator {
     private const val MINUTES_PER_WEEK = Schedule.MINUTES_PER_DAY * Schedule.DAYS_PER_WEEK
     const val STRICT_LOCK_MINUTES = 30L
 
-    fun validate(schedule: Schedule): List<ValidationError> = buildList {
+    fun validate(
+        schedule: Schedule,
+        minDurationMinutes: Int = Schedule.MIN_DURATION_MINUTES
+    ): List<ValidationError> = buildList {
         if (schedule.startMinuteOfDay !in 0 until Schedule.MINUTES_PER_DAY) add(ValidationError.START_OUT_OF_RANGE)
-        if (schedule.durationMinutes < Schedule.MIN_DURATION_MINUTES) add(ValidationError.DURATION_TOO_SHORT)
+        if (schedule.durationMinutes < minDurationMinutes) add(ValidationError.DURATION_TOO_SHORT)
         if (schedule.durationMinutes > Schedule.MAX_DURATION_MINUTES) add(ValidationError.DURATION_TOO_LONG)
         if (schedule.daysMask !in 0..Schedule.ALL_DAYS_MASK) add(ValidationError.DAYS_INVALID)
     }

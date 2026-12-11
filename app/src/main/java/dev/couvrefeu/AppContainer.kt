@@ -6,6 +6,7 @@ import dev.couvrefeu.data.prefs.SettingsStore
 import dev.couvrefeu.data.repository.JournalRepository
 import dev.couvrefeu.data.repository.ScheduleRepository
 import dev.couvrefeu.domain.EmergencyPinVerifier
+import dev.couvrefeu.domain.model.Schedule
 import dev.couvrefeu.system.AndroidClock
 import dev.couvrefeu.system.BlockCoordinator
 import dev.couvrefeu.system.DeviceState
@@ -36,7 +37,10 @@ class AppContainer(context: Context) {
     val policies = DevicePolicies(device)
 
     private val database by lazy { AppDatabase.create(appContext) }
-    val schedules by lazy { ScheduleRepository(database.scheduleDao()) }
+    val schedules by lazy {
+        val minDuration = if (BuildConfig.DEBUG) Schedule.TEST_MIN_DURATION_MINUTES else Schedule.MIN_DURATION_MINUTES
+        ScheduleRepository(database.scheduleDao(), minDuration)
+    }
     val journal by lazy { JournalRepository(database.eventDao()) }
 
     val coordinator = BlockCoordinator(

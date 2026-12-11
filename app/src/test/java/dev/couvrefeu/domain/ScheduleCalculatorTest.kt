@@ -172,6 +172,15 @@ class ScheduleCalculatorTest {
     @Test
     fun `validation des bornes`() {
         assertEquals(listOf(ValidationError.DURATION_TOO_SHORT), ScheduleCalculator.validate(schedule("20:00", 10)))
+        // Version de test : 1 min autorisée, 0 refusée
+        assertEquals(
+            emptyList<ValidationError>(),
+            ScheduleCalculator.validate(schedule("20:00", 1), minDurationMinutes = 1)
+        )
+        assertEquals(
+            listOf(ValidationError.DURATION_TOO_SHORT),
+            ScheduleCalculator.validate(schedule("20:00", 0), minDurationMinutes = 1)
+        )
         assertEquals(listOf(ValidationError.DURATION_TOO_LONG), ScheduleCalculator.validate(schedule("20:00", 721)))
         assertEquals(
             listOf(ValidationError.START_OUT_OF_RANGE, ValidationError.DAYS_INVALID),

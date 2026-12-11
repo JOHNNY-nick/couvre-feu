@@ -30,6 +30,9 @@ data class Schedule(
         const val MINUTES_PER_DAY = 1440
         const val DAYS_PER_WEEK = 7
         const val MIN_DURATION_MINUTES = 15
+
+        /** Durée minimale des versions de test (debug) : vérifier un blocage sans attendre 15 min. */
+        const val TEST_MIN_DURATION_MINUTES = 1
         const val MAX_DURATION_MINUTES = 720
         const val ALL_DAYS_MASK = 0b111_1111
 
